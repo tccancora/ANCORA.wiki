@@ -126,4 +126,4 @@ O projeto foi planejado para ser desenvolvido utilizando ferramentas gratuitas e
 | Certificado SSL | Geralmente gratuito ou incluso na hospedagem |
 | Marketing | Não previsto nesta fase |
 
-O projeto apresenta viabilidade econômica, pois seu desenvolvimento acadêmico pode ser realizado sem custos adicionais. Caso seja disponibilizado para uso em ambiente de produção, os principais investimentos estarão relacionados à hospedagem, domínio e, eventualmente, ao uso de APIs comerciais.### 
+O projeto apresenta viabilidade econômica, pois seu desenvolvimento acadêmico pode ser realizado sem custos adicionais. Caso seja disponibilizado para uso em ambiente de produção, os principais investimentos estarão relacionados à hospedagem, domínio e, eventualmente, ao uso de APIs comerciais.
