@@ -1,4 +1,4 @@
-Welcome to the ANCORA wiki!
+Bem-vindo a Wiki do ÂNCORA
 
 Ir para [Introdução](1.Introdução)
 
