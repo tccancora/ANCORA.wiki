@@ -1,0 +1,1 @@
+© 2026 ÂNCORA. Todos os direitos reservados. Desenvolvido como projeto de Trabalho de Conclusão de Curso (TCC).
