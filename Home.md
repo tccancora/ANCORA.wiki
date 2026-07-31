@@ -1,3 +1,8 @@
 Welcome to the ANCORA wiki!
 
-[1. Introdução](1.Introdução)
+[Ir para Introdução](1.Introdução)
+[Ir para ]()
+[Ir para ]()
+[Ir para ]()
+[Ir para ]()
+[Ir para ]()
