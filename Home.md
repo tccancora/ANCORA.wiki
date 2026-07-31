@@ -1,17 +1,17 @@
 Welcome to the ANCORA wiki!
 
-[Ir para Introdução](1.Introdução)
+Ir para [Introdução](1.Introdução)
 
-[Ir para Estudo de Viabilidade](2.Estudo_de_Viabilidade)
+Ir para [Estudo de Viabilidade](2.Estudo_de_Viabilidade)
 
-[Ir para Levantamento de Requisitos](3.Levantamento_de_Requisitos)
+Ir para [Levantamento de Requisitos](3.Levantamento_de_Requisitos)
 
-[Ir para Prototipagem](4.Prototipagem)
+Ir para [Prototipagem](4.Prototipagem)
 
-[Ir para Estudo do Cliente](5.Estudo_do_Cliente)
+Ir para [Estudo do Cliente](5.Estudo_do_Cliente)
 
-[Ir para Área de Atuação](6.Área_de_Atuação)
+Ir para [Área de Atuação](6.Área_de_Atuação)
 
-[Ir para Concorrentes](7.Concorrentes)
+Ir para [Concorrentes](7.Concorrentes)
 
-[Ir para Legislação e Aspectos Contratuais](8.Legislação_e_Aspectos_Contratuais)
+Ir para [Legislação e Aspectos Contratuais](8.Legislação_e_Aspectos_Contratuais)
