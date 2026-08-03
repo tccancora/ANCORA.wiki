@@ -1,129 +1,199 @@
-# Resultados do Questionário dos Professores
+# Resultados do Questionário dos Alunos
 
-Total de respostas: **4 professores**
-
----
-
-## 1. Com que frequência você utiliza espaços como laboratórios, quadra ou auditório para realizar atividades pedagógicas?
-
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| Sempre | 2 | **50%** |
-| Quase sempre | 1 | **25%** |
-| Às vezes | 1 | **25%** |
-| Com frequência | 0 | 0% |
-| Raramente | 0 | 0% |
-| Nunca | 0 | 0% |
+Total de respostas: **23**
 
 ---
 
-## 2. Atualmente, como é realizado o processo de reserva desses espaços na escola?
+## 1. Qual é a sua faixa etária?
 
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| Com o coordenador responsável (Pompeu/Mirela) | 1 | 25% |
-| Reserva em planilhas impressas fixadas em quadro de avisos | 1 | 25% |
-| Agendamento | 1 | 25% |
-| WhatsApp / Pessoalmente | 1 | 25% |
+| Resposta | Porcentagem |
+|----------|------------:|
+| Menos de 15 anos | **8,3%** |
+| **15 a 17 anos** | **91,3%** |
+| 18 a 24 anos | **8,3%** |
+| 25 a 34 anos | **0%** |
+| 35 a 44 anos | **0%** |
+| 45 anos ou mais | **0%** |
 
----
-
-## 3. Você já precisou alterar ou cancelar uma atividade por falta de disponibilidade do espaço desejado?
-
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| **Sim** | **4** | **100%** |
-| Não | 0 | 0% |
+> A maior parte dos participantes pertence à faixa etária entre **15 e 17 anos**, caracterizando um público predominantemente jovem.
 
 ---
 
-## 4. Com que antecedência você costuma receber informações sobre eventos ou atividades que impactam suas aulas?
+## 2. Qual é sua função na escola?
 
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| Entre 1 e 2 dias antes | 2 | **50%** |
-| Entre 3 e 7 dias antes | 1 | **25%** |
-| Às vezes não sou informado(a) com antecedência | 1 | **25%** |
-| No mesmo dia | 0 | 0% |
-
----
-
-## 5. Você já sentiu que perdeu tempo de trabalho com algo simples por causa de burocracia ou processos manuais?
-
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| **Sim** | **4** | **100%** |
-| Não | 0 | 0% |
+| Resposta | Porcentagem |
+|----------|------------:|
+| Aluno | **100%** |
+| Professor | **0%** |
+| Coordenação | **0%** |
+| Outro | **0%** |
 
 ---
 
-## 6. Você acredita que uma forma mais rápida de reserva de espaços facilitaria seu trabalho?
+## 3. Você considera o método atual de organização das atividades escolares eficiente?
 
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| **Sim** | **4** | **100%** |
-| Não | 0 | 0% |
-
----
-
-## 7. Você já presenciou ou participou de conflitos de horário na utilização dos espaços escolares?
-
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| **Sim** | **4** | **100%** |
-| Não | 0 | 0% |
+| Resposta | Porcentagem |
+|----------|------------:|
+| Sim | **8,7%** |
+| **Parcialmente** | **82,6%** |
+| Não | **8,7%** |
 
 ---
 
-## 8. Na sua opinião, o que poderia melhorar no sistema atual de gestão ou organização da escola?
+## 4. Já perdeu algum aviso ou informação importante da escola?
 
-| Sugestão | Quantidade |
-|----------|-----------:|
-| Melhor comunicação e transparência das informações | 1 |
-| Automatização das informações por aplicações multiplataforma | 1 |
-| Agendamento por software | 1 |
-| Sem sugestão | 1 |
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **91,3%** |
+| Não | **8,7%** |
 
 ---
 
-## 9. Você teria alguma sugestão de funcionalidade que poderia melhorar a organização escolar?
+## 5. Já ocorreu conflito de horários ou reservas duplicadas?
 
-| Sugestão | Quantidade |
-|----------|-----------:|
-| Comunicação entre os profissionais | 1 |
-| Sistema disponível via Web e Aplicativo | 1 |
-| Sistema para organização das filas | 1 |
-| Sem sugestão | 1 |
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **73,9%** |
+| Não | **26,1%** |
 
 ---
 
-## 10. Qual é o principal meio utilizado atualmente para receber avisos da coordenação ou direção?
+## 6. Seria útil ter um sistema para reservar laboratórios e quadra?
 
-| Resposta | Quantidade | Porcentagem |
-|----------|-----------:|------------:|
-| **Via WhatsApp** | **4** | **100%** |
-| E-mail | 0 | 0% |
-| Oralmente | 0 | 0% |
-| Outro | 0 | 0% |
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **87%** |
+| Talvez | **13%** |
+| Não | **0%** |
 
----
-
-## 11. Em sua opinião, quais áreas da organização escolar poderiam ser melhoradas com o uso de um sistema digital?
-
-| Resposta | Quantidade |
-|----------|-----------:|
-| Coordenação, direção, secretaria e controle de professores | 1 |
-| Todas as áreas | 1 |
-| Área administrativa | 1 |
-| Sem resposta | 1 |
+> O documento informa apenas a aceitação de **87%** pela implantação de um sistema de reservas digitais, sem separar as respostas "Não" e "Talvez".
 
 ---
 
-## 12. Que funcionalidade você considera mais útil para auxiliar o trabalho dos professores?
+## 7. Você considera o processo atual da fila do almoço organizado?
 
-| Resposta | Quantidade |
-|----------|-----------:|
-| Planilhas digitais | 1 |
-| Reserva e agendamento de eventos | 1 |
-| Substituição do NSA pelo SIGA | 1 |
-| Sem resposta | 1 |
+| Resposta | Porcentagem |
+|----------|------------:|
+| Sim | **0%** |
+| Parcialmente | **47,8%** |
+| **Não** | **52,2%** |
+
+---
+
+## 8. A divulgação antecipada do cardápio escolar seria útil?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **87%** |
+| Talvez | **4,3%** |
+| Não | **8,7%** |
+
+---
+
+## 9. Você gostaria de consultar o cardápio pelo celular ou computador?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **87%** |
+| Não | **13%** |
+
+---
+
+## 10. Você já perdeu algum objeto dentro da escola?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **69,6%** |
+| Não | **30,4%** |
+
+---
+
+## 11. Um sistema online de Achados e Perdidos ajudaria?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **95,7%** |
+| Talvez | **4,3%** |
+| Não | **0%** |
+
+---
+
+## 12. Os eventos são divulgados com antecedência suficiente?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| Sim | **13%** |
+| **Parcialmente** | **69,6%** |
+| Não | **17,4%** |
+
+---
+
+## 13. Você acredita que um sistema digital poderia melhorar a organização da escola?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **95,7%** |
+| Talvez | **4,3%** |
+| Não | **0%** |
+
+---
+
+## 14. Seria útil um calendário digital com os eventos escolares?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **95,7%** |
+| Talvez | **4,3%** |
+| Não | **0%** |
+
+---
+
+## 15. Quais funcionalidades você considera mais importantes?
+
+Com base na análise dos dados, as funcionalidades mais valorizadas foram:
+
+| Funcionalidade | Evidência encontrada |
+|----------------|----------------------|
+| Reserva de espaços | **87%** |
+| Cardápio escolar | **87%** |
+| Consulta ao cardápio pelo celular | **87%** |
+| Achados e Perdidos | **95,7%** |
+| Organização da fila do almoço | **52,2%** |
+| Avisos e comunicados | **91,3%** |
+
+---
+
+## 16. Em qual dispositivo você mais utilizaria o sistema?
+
+| Dispositivo | Porcentagem |
+|-------------|------------:|
+| **Celular** | **78,3%** |
+| Computador | **0%** |
+| Ambos | **21,7%** |
+
+---
+
+## 17. Você testaria um aplicativo desenvolvido para resolver esse problema?
+
+| Resposta | Porcentagem |
+|----------|------------:|
+| **Sim** | **95,7%** |
+| Talvez | **4,3%** |
+| Não | **0%** |
+
+---
+
+# Resumo Geral
+
+| Indicador | Resultado |
+|-----------|----------:|
+| Alunos entre 15 e 17 anos | **91,3%** |
+| Já perderam avisos importantes | **91,3%** |
+| Já presenciaram conflitos de reserva | **73,9%** |
+| Apoiam um sistema de reservas | **87%** |
+| Consideram útil divulgar o cardápio | **87%** |
+| Consultariam o cardápio pelo celular | **87%** |
+| Já perderam objetos na escola | **69,6%** |
+| Acham útil um sistema de Achados e Perdidos | **95,7%** |
+| Consideram a fila do almoço desorganizada | **52,2%** |
+| Utilizam principalmente o celular | **78,3%** |
