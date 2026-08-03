@@ -1,6 +1,6 @@
 # Resultados do Questionário dos Alunos
 
-Total de respostas: **23**
+Total de respostas: **23 alunos**
 
 ---
 
