@@ -7,26 +7,47 @@
 
 **Categoria STRIDE:** D — Denial of Service (Negação de Serviço)
 
-**Objetivo geral dos testes:**
+**Tipo de Avaliação:** Testes de Segurança, Disponibilidade e Desempenho
 
-Verificar o comportamento das principais funcionalidades do ÂNCORA diante de situações que possam comprometer sua disponibilidade, avaliando a estabilidade, os tempos de resposta, o tratamento de erros, a utilização de recursos e a capacidade de recuperação.
+## Introdução
 
-Os testes têm como finalidade identificar possíveis limitações de disponibilidade e avaliar os mecanismos de proteção do sistema.
+A categoria **Denial of Service (DoS)**, ou **Negação de Serviço**, corresponde à quinta ameaça da metodologia STRIDE e está diretamente relacionada ao princípio da disponibilidade da informação.
 
-> **Importante:** os procedimentos deverão ser realizados em ambiente local ou de homologação, utilizando dados fictícios. Não serão realizados ataques reais de negação de serviço, testes de sobrecarga intensa ou solicitações em massa contra a hospedagem pública.
+Essa ameaça ocorre quando um sistema ou serviço apresenta dificuldades para atender às solicitações legítimas de seus usuários, podendo sofrer lentidão excessiva, interrupções ou indisponibilidade.
+
+No contexto do **ÂNCORA**, a disponibilidade é especialmente importante porque a plataforma reúne funcionalidades acadêmicas e administrativas utilizadas por alunos, professores, funcionários e administradores.
+
+Uma falha que prejudique o funcionamento do servidor, do banco de dados ou de alguma funcionalidade essencial pode dificultar o acesso às atividades, a comunicação entre usuários e o gerenciamento das informações institucionais.
+
+Por esse motivo, os testes apresentados nesta documentação foram planejados para avaliar possíveis situações que possam comprometer a estabilidade e a disponibilidade da aplicação.
+
+Os procedimentos não têm como objetivo realizar ataques reais de negação de serviço, mas verificar, em condições controladas, como o ÂNCORA se comporta diante de diferentes situações de utilização e falhas.
+
+## Objetivo Geral dos Testes
+
+Verificar a disponibilidade e a estabilidade das principais funcionalidades do sistema ÂNCORA, identificando possíveis limitações de desempenho, problemas no processamento de solicitações e dificuldades na recuperação após falhas.
+
+Os testes buscam avaliar:
+
+- O comportamento da autenticação diante de tentativas repetitivas de acesso.
+- A estabilidade do sistema de mensagens durante a comunicação entre usuários.
+- O desempenho no carregamento e na consulta de atividades acadêmicas.
+- A utilização da plataforma por diferentes usuários.
+- A validação de informações recebidas pelos formulários.
+- O desempenho das consultas realizadas ao banco de dados.
+- O tratamento de falhas e a recuperação do funcionamento do sistema.
 
 ## Funcionalidades Testadas
 
-- Autenticação e login
-- Sistema de mensagens
-- Consulta de atividades acadêmicas
-- Acesso de diferentes usuários
-- Validação de limites de entrada
-- Consultas ao banco de dados
-- Reservas de espaços
-- Tratamento de falhas de dependências
-- Recuperação após indisponibilidade
-- Controle de operações repetidas
+- Login e autenticação.
+- Sistema de mensagens.
+- Consulta de atividades acadêmicas.
+- Acesso simultâneo de usuários.
+- Formulários e validação de entradas.
+- Consultas ao banco de dados.
+- Recuperação após indisponibilidade.
+
+> **Importante:** os testes devem ser realizados em uma instalação local ou ambiente de homologação autorizado, com dados fictícios. Não devem ser executados testes de estresse, ataques DoS ou DDoS contra o site público ou serviços de hospedagem compartilhada.
 
 ---
 
@@ -49,27 +70,27 @@ Os testes têm como finalidade identificar possíveis limitações de disponibil
 
 | Campo | Valor |
 |---|---|
-| **Objetivo do Teste** | Verificar se o sistema trata adequadamente tentativas repetitivas de autenticação e se possui mecanismos para limitar solicitações excessivas. |
-| **Explicação da Tela** | Tela responsável pela autenticação dos usuários cadastrados no ÂNCORA. |
-| **Pré-condições** | O sistema deve estar disponível em ambiente de testes. Deve existir uma conta fictícia cadastrada e ativa. |
-| **Dados de Entrada** | E-mail institucional de teste; senha incorreta; senha válida; quantidade limitada de tentativas manuais previamente definida. |
-| **Passos para Execução** | 1. Acessar a página de login.<br>2. Informar o e-mail de uma conta de teste.<br>3. Inserir uma senha incorreta.<br>4. Realizar algumas tentativas manuais, respeitando o limite estabelecido para o teste.<br>5. Observar as respostas apresentadas pelo sistema.<br>6. Verificar se existe algum mecanismo de limitação de tentativas.<br>7. Após o procedimento, verificar se o acesso legítimo continua funcionando.<br>8. Registrar o comportamento observado. |
-| **Resultado Esperado** | O sistema deve rejeitar credenciais inválidas, controlar tentativas excessivas quando houver mecanismos de limitação e permanecer disponível para usuários legítimos. |
+| **Objetivo do Teste** | Verificar como o sistema de autenticação do ÂNCORA se comporta diante de tentativas repetitivas de login, analisando se essas solicitações são processadas corretamente, se existem mecanismos para limitar tentativas excessivas e se a funcionalidade permanece disponível para usuários legítimos. |
+| **Explicação da Tela** | A tela de login é responsável por permitir o acesso dos usuários ao sistema por meio de suas credenciais. Por ser uma das principais portas de entrada da plataforma, essa funcionalidade precisa permanecer estável e protegida. Solicitações excessivas de autenticação podem consumir recursos do servidor, principalmente quando envolvem verificações de senhas e consultas ao banco de dados. |
+| **Pré-condições** | O sistema deve estar funcionando em ambiente de testes. Deve existir pelo menos uma conta fictícia cadastrada e ativa. O responsável deverá definir previamente um pequeno limite de tentativas manuais, sem comprometer o funcionamento do servidor. |
+| **Dados de Entrada** | E-mail institucional de teste.<br>Senha incorreta.<br>Senha válida.<br>Quantidade limitada de tentativas manuais previamente definida. |
+| **Passos para Execução** | 1. Acessar a página inicial do ÂNCORA.<br>2. Abrir a tela de login.<br>3. Informar o e-mail de uma conta de teste cadastrada.<br>4. Inserir uma senha incorreta.<br>5. Tentar realizar a autenticação e observar a mensagem apresentada.<br>6. Repetir manualmente o procedimento algumas vezes, respeitando os limites estabelecidos.<br>7. Verificar se o sistema apresenta algum mecanismo de limitação de tentativas ou outra proteção.<br>8. Observar se a página continua respondendo normalmente.<br>9. Verificar se uma conta legítima consegue acessar o sistema após o procedimento.<br>10. Registrar os resultados observados. |
+| **Resultado Esperado** | O sistema deverá rejeitar todas as tentativas realizadas com credenciais inválidas, sem apresentar falhas inesperadas. Caso existam mecanismos de limitação de tentativas, eles deverão funcionar conforme as regras estabelecidas. A funcionalidade de autenticação deverá continuar disponível para usuários legítimos, sem travamentos ou interrupções decorrentes do teste controlado. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Inserir capturas das mensagens apresentadas e registrar o comportamento do login. |
-| **Observações** | O teste deve utilizar poucas tentativas controladas, sem automação de solicitações em massa. |
+| **Evidências** | Capturas de tela das mensagens apresentadas durante as tentativas de autenticação. Registro da existência ou ausência de mecanismos de limitação. Captura do funcionamento da página após o teste. |
+| **Observações** | Caso não exista um mecanismo de limitação de tentativas, a necessidade de implementação poderá ser registrada como melhoria de segurança. O teste não deverá utilizar automação de requisições ou grandes quantidades de tentativas. |
 
 ---
 
-# CT-014 — Verificar Disponibilidade do Sistema de Mensagens
+# CT-014 — Verificar Estabilidade e Disponibilidade do Sistema de Mensagens
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
 | **Código do Teste** | CT-014 |
-| **Nome do Teste** | Verificar Disponibilidade do Sistema de Mensagens |
+| **Nome do Teste** | Verificar Estabilidade e Disponibilidade do Sistema de Mensagens |
 | **Responsável** | A definir |
 | **Data do Teste** | A preencher |
 | **Versão do Sistema** | A preencher |
@@ -81,27 +102,27 @@ Os testes têm como finalidade identificar possíveis limitações de disponibil
 
 | Campo | Valor |
 |---|---|
-| **Objetivo do Teste** | Verificar se o sistema de mensagens funciona corretamente durante a utilização controlada e se permanece estável durante operações normais de envio e consulta. |
-| **Explicação da Tela** | Tela responsável pela comunicação entre os usuários do ÂNCORA, permitindo enviar e visualizar mensagens. |
-| **Pré-condições** | Devem existir pelo menos dois usuários cadastrados com permissão para utilizar o sistema de mensagens. |
-| **Dados de Entrada** | Duas contas fictícias; mensagens de texto de exemplo; dois navegadores ou dispositivos de teste. |
-| **Passos para Execução** | 1. Realizar login com o primeiro usuário.<br>2. Realizar login com o segundo usuário em outro navegador ou dispositivo.<br>3. Abrir uma conversa entre os usuários.<br>4. Enviar algumas mensagens de exemplo.<br>5. Verificar se as mensagens são exibidas corretamente.<br>6. Alternar entre o chat e outras funcionalidades do sistema.<br>7. Observar possíveis atrasos, erros ou travamentos.<br>8. Registrar os resultados. |
-| **Resultado Esperado** | O sistema deve permitir o envio e a visualização das mensagens sem travamentos inesperados. As demais funcionalidades devem continuar disponíveis durante a utilização controlada. |
+| **Objetivo do Teste** | Avaliar o comportamento do sistema de mensagens durante a utilização controlada por diferentes usuários, verificando se as operações de envio e consulta são executadas corretamente e se a comunicação permanece disponível sem prejudicar outras funcionalidades da plataforma. |
+| **Explicação da Tela** | O sistema de mensagens permite a comunicação entre os usuários do ÂNCORA, sendo uma das funcionalidades importantes para a interação acadêmica. Como o envio e a consulta de mensagens dependem de operações realizadas no servidor e no banco de dados, problemas de processamento podem causar atrasos, falhas no carregamento de conversas ou indisponibilidade temporária. Esse teste busca verificar a estabilidade da funcionalidade durante situações normais de utilização. |
+| **Pré-condições** | Devem existir pelo menos duas contas fictícias cadastradas e autorizadas a utilizar o chat. As contas deverão ser acessadas em navegadores ou dispositivos diferentes, conectados ao mesmo ambiente de testes. |
+| **Dados de Entrada** | Conta fictícia de professor.<br>Conta fictícia de aluno.<br>Mensagens curtas de exemplo.<br>Mensagens com conteúdo um pouco mais extenso, respeitando os limites do sistema. |
+| **Passos para Execução** | 1. Realizar login com uma conta de professor.<br>2. Em outro navegador ou dispositivo, realizar login com uma conta de aluno.<br>3. Abrir uma conversa entre os usuários.<br>4. Enviar uma mensagem utilizando a conta do professor.<br>5. Verificar se a mensagem aparece corretamente para o aluno.<br>6. Responder utilizando a conta do aluno.<br>7. Repetir o envio de algumas mensagens, respeitando uma frequência normal de utilização.<br>8. Acessar outras funcionalidades enquanto a conversa permanece aberta.<br>9. Verificar se o histórico de mensagens é carregado corretamente.<br>10. Observar possíveis atrasos, erros ou travamentos.<br>11. Registrar os resultados obtidos. |
+| **Resultado Esperado** | O sistema deverá permitir o envio, o recebimento e a consulta de mensagens sem apresentar erros inesperados. A interface deverá permanecer funcional e o histórico deverá ser apresentado corretamente. As demais funcionalidades do ÂNCORA deverão continuar acessíveis durante a execução do teste controlado. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Capturas da conversa nos dois usuários e registros de eventuais erros ou atrasos. |
-| **Observações** | O teste avalia a estabilidade durante o uso normal, não a resistência a um ataque de sobrecarga. |
+| **Evidências** | Capturas das conversas nas duas contas. Registro dos tempos de resposta observados e de possíveis mensagens de erro. Capturas de outras funcionalidades acessadas durante o teste. |
+| **Observações** | O teste avalia a estabilidade do chat durante a utilização normal. Não demonstra, isoladamente, resistência a ataques de sobrecarga. Caso sejam encontrados atrasos significativos, deverá ser investigada sua relação com o servidor, o banco de dados ou a implementação da funcionalidade. |
 
 ---
 
-# CT-015 — Verificar Desempenho na Consulta de Atividades
+# CT-015 — Verificar Desempenho no Carregamento de Atividades Acadêmicas
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
 | **Código do Teste** | CT-015 |
-| **Nome do Teste** | Verificar Desempenho na Consulta de Atividades |
+| **Nome do Teste** | Verificar Desempenho no Carregamento de Atividades Acadêmicas |
 | **Responsável** | A definir |
 | **Data do Teste** | A preencher |
 | **Versão do Sistema** | A preencher |
@@ -113,27 +134,27 @@ Os testes têm como finalidade identificar possíveis limitações de disponibil
 
 | Campo | Valor |
 |---|---|
-| **Objetivo do Teste** | Verificar se a consulta de atividades acadêmicas ocorre de maneira adequada, sem apresentar lentidão excessiva ou falhas que comprometam a disponibilidade da funcionalidade. |
-| **Explicação da Tela** | Tela utilizada por professores e alunos para consultar informações relacionadas às atividades acadêmicas. |
-| **Pré-condições** | Deve existir uma turma fictícia cadastrada, com alunos, professores e atividades disponíveis para consulta. |
-| **Dados de Entrada** | Conta de professor; conta de aluno; turma de teste; atividades previamente cadastradas. |
-| **Passos para Execução** | 1. Realizar login como aluno.<br>2. Acessar a página de atividades.<br>3. Verificar se as atividades são carregadas corretamente.<br>4. Registrar o tempo de resposta observado.<br>5. Navegar entre diferentes atividades.<br>6. Repetir o procedimento utilizando uma conta de professor.<br>7. Comparar os tempos de carregamento.<br>8. Registrar possíveis falhas ou atrasos. |
-| **Resultado Esperado** | As atividades devem ser apresentadas corretamente, sem travamentos inesperados ou erros de conexão. Os tempos de resposta devem permanecer dentro dos limites definidos para o ambiente de testes. |
+| **Objetivo do Teste** | Verificar se o ÂNCORA consegue consultar e apresentar as atividades acadêmicas cadastradas sem apresentar lentidão excessiva, travamentos ou falhas de conexão, avaliando a disponibilidade dessa funcionalidade para alunos e professores. |
+| **Explicação da Tela** | A página de atividades é responsável por apresentar informações acadêmicas cadastradas pelos professores e disponibilizadas aos alunos. O carregamento dessas informações depende de consultas ao banco de dados e do processamento realizado pela aplicação. Caso essas operações não sejam executadas de maneira eficiente, a consulta das atividades poderá apresentar lentidão, principalmente quando existir uma quantidade maior de registros. |
+| **Pré-condições** | Deve existir pelo menos uma turma fictícia com alunos, professores e atividades cadastradas. O banco de dados deverá conter uma quantidade conhecida de registros, permitindo a comparação dos resultados. O ambiente deverá estar funcionando normalmente antes da execução. |
+| **Dados de Entrada** | Conta fictícia de aluno.<br>Conta fictícia de professor.<br>Turma de teste.<br>Atividades previamente cadastradas com títulos, descrições e prazos. |
+| **Passos para Execução** | 1. Acessar o sistema utilizando uma conta de aluno.<br>2. Abrir a página de atividades acadêmicas.<br>3. Observar o carregamento da listagem de atividades.<br>4. Registrar o tempo necessário para apresentar as informações.<br>5. Abrir uma atividade específica e verificar seus detalhes.<br>6. Retornar à listagem e consultar outras atividades.<br>7. Encerrar a sessão e realizar login como professor.<br>8. Acessar a mesma funcionalidade com o perfil de professor.<br>9. Verificar se as atividades são carregadas corretamente.<br>10. Comparar os tempos de resposta observados.<br>11. Registrar eventuais erros ou diferenças de desempenho. |
+| **Resultado Esperado** | As atividades deverão ser carregadas e apresentadas corretamente para os usuários autorizados. O sistema não deverá apresentar travamentos, falhas de conexão ou atrasos incompatíveis com os critérios previamente definidos para o ambiente. A navegação entre atividades deverá permanecer funcional. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Capturas da página de atividades e registros dos tempos de carregamento. |
-| **Observações** | Os tempos de resposta deverão ser medidos e comparados com critérios definidos antes da execução. |
+| **Evidências** | Capturas da listagem de atividades nos perfis de aluno e professor. Registro dos tempos de carregamento. Capturas de eventuais mensagens de erro. |
+| **Observações** | Recomenda-se registrar a quantidade de atividades existentes na turma antes do teste. Caso seja identificada lentidão, será necessário verificar se ela ocorre no processamento da aplicação, nas consultas ao banco de dados ou nas condições do ambiente utilizado. |
 
 ---
 
-# CT-016 — Verificar Acesso de Diferentes Usuários
+# CT-016 — Verificar Disponibilidade durante o Acesso Simultâneo de Usuários
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
 | **Código do Teste** | CT-016 |
-| **Nome do Teste** | Verificar Acesso de Diferentes Usuários |
+| **Nome do Teste** | Verificar Disponibilidade durante o Acesso Simultâneo de Usuários |
 | **Responsável** | A definir |
 | **Data do Teste** | A preencher |
 | **Versão do Sistema** | A preencher |
@@ -145,160 +166,95 @@ Os testes têm como finalidade identificar possíveis limitações de disponibil
 
 | Campo | Valor |
 |---|---|
-| **Objetivo do Teste** | Verificar se diferentes usuários conseguem utilizar as funcionalidades do ÂNCORA durante um cenário controlado de acesso simultâneo. |
-| **Explicação da Tela** | Painéis principais e funcionalidades disponibilizadas conforme o perfil do usuário autenticado. |
-| **Pré-condições** | Devem existir contas fictícias de administrador, professor e aluno. O ambiente de testes deve permitir o acesso por diferentes sessões. |
-| **Dados de Entrada** | Conta de administrador; conta de professor; conta de aluno; navegadores ou dispositivos de teste. |
-| **Passos para Execução** | 1. Realizar login como administrador em um navegador.<br>2. Realizar login como professor em outra sessão.<br>3. Realizar login como aluno em uma terceira sessão.<br>4. Acessar os painéis correspondentes aos perfis.<br>5. Realizar operações normais, como consultar turmas e visualizar atividades.<br>6. Observar o tempo de carregamento das páginas.<br>7. Verificar se alguma funcionalidade apresenta erros ou travamentos.<br>8. Registrar os resultados. |
-| **Resultado Esperado** | Todos os usuários devem conseguir utilizar suas funcionalidades autorizadas. O sistema deve permanecer estável durante o cenário controlado. |
+| **Objetivo do Teste** | Avaliar a estabilidade do ÂNCORA durante a utilização simultânea por diferentes perfis de usuários, verificando se o servidor e o banco de dados conseguem processar operações normais sem comprometer a disponibilidade das funcionalidades. |
+| **Explicação da Tela** | O ÂNCORA foi desenvolvido para atender diferentes usuários de uma instituição de ensino. Dessa forma, é esperado que alunos, professores, funcionários e administradores possam utilizar a plataforma em períodos semelhantes. A existência de diferentes sessões ativas exige que o sistema consiga atender às solicitações de cada usuário sem interferências indevidas. Esse teste permite observar o funcionamento da aplicação em um cenário simples de utilização simultânea. |
+| **Pré-condições** | Devem existir contas fictícias de diferentes perfis. O ambiente deverá permitir o acesso por pelo menos três sessões independentes. Os usuários deverão possuir informações e funcionalidades disponíveis para consulta. |
+| **Dados de Entrada** | Conta de administrador.<br>Conta de professor.<br>Conta de aluno.<br>Três navegadores ou dispositivos de teste.<br>Turmas, atividades e usuários previamente cadastrados. |
+| **Passos para Execução** | 1. Realizar login como administrador em um navegador.<br>2. Realizar login como professor em outro navegador ou sessão independente.<br>3. Realizar login como aluno em uma terceira sessão.<br>4. Acessar o dashboard de cada perfil.<br>5. Utilizar a conta administrativa para consultar os usuários cadastrados.<br>6. Utilizar a conta de professor para consultar turmas e atividades.<br>7. Utilizar a conta de aluno para visualizar suas atividades.<br>8. Realizar as operações durante um mesmo intervalo de tempo.<br>9. Observar o comportamento das páginas e os tempos de carregamento.<br>10. Verificar se alguma sessão apresenta travamentos, erros ou interrupções.<br>11. Registrar os resultados. |
+| **Resultado Esperado** | Todos os usuários deverão conseguir utilizar as funcionalidades correspondentes aos seus perfis, sem que o acesso de uma conta prejudique indevidamente o funcionamento das demais. As páginas deverão permanecer disponíveis e as operações deverão ser processadas corretamente durante o cenário controlado. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Capturas das sessões de teste e registros dos tempos de resposta observados. |
-| **Observações** | O objetivo é verificar a utilização simultânea em pequena escala, e não simular um ataque DDoS. |
+| **Evidências** | Capturas dos dashboards e das operações realizadas pelas contas. Registro dos tempos de carregamento e de eventuais falhas. |
+| **Observações** | O teste utiliza um número pequeno de sessões e não representa uma avaliação completa de capacidade ou de resistência a DDoS. Seu objetivo é verificar o comportamento básico da aplicação durante a utilização simultânea. |
 
 ---
 
-# CT-017 — Verificar Validação dos Limites de Entrada
+# CT-017 — Verificar Validação dos Limites de Entrada de Dados
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
 | **Código do Teste** | CT-017 |
-| **Nome do Teste** | Verificar Validação dos Limites de Entrada |
+| **Nome do Teste** | Verificar Validação dos Limites de Entrada de Dados |
 | **Responsável** | A definir |
 | **Data do Teste** | A preencher |
 | **Versão do Sistema** | A preencher |
 | **Módulo/Tela** | Mensagens / Cadastro de Atividades |
-| **Tipo de Teste** | Segurança / Funcional |
+| **Tipo de Teste** | Funcional / Segurança / Disponibilidade |
 | **Prioridade** | Alta |
 
 ## Descrição do Cenário
 
 | Campo | Valor |
 |---|---|
-| **Objetivo do Teste** | Verificar se os campos do sistema possuem limites adequados para impedir o processamento ou armazenamento indevido de entradas excessivamente grandes. |
-| **Explicação da Tela** | Formulários que recebem informações fornecidas pelos usuários, como mensagens e descrições de atividades. |
-| **Pré-condições** | O usuário deve estar autenticado e possuir permissão para utilizar os formulários selecionados. Os limites esperados dos campos devem ser identificados antes do teste. |
-| **Dados de Entrada** | Texto fictício dentro do limite permitido; texto ligeiramente superior ao limite definido; campos de mensagens e atividades. |
-| **Passos para Execução** | 1. Realizar login com uma conta autorizada.<br>2. Acessar um formulário de criação de atividade ou envio de mensagem.<br>3. Inserir um texto dentro do limite permitido.<br>4. Verificar se o sistema aceita o conteúdo.<br>5. Inserir um texto ligeiramente superior ao limite definido.<br>6. Tentar concluir a operação.<br>7. Verificar as mensagens de validação apresentadas.<br>8. Confirmar se a entrada inválida foi rejeitada pelo servidor.<br>9. Registrar os resultados. |
-| **Resultado Esperado** | O sistema deve aceitar entradas válidas e rejeitar informações que ultrapassem os limites definidos, sem apresentar travamentos ou erros inesperados. |
+| **Objetivo do Teste** | Verificar se o sistema possui mecanismos de validação capazes de impedir o processamento e o armazenamento de informações que ultrapassem os limites permitidos, reduzindo o risco de consumo excessivo de recursos. |
+| **Explicação da Tela** | Diversas funcionalidades do ÂNCORA permitem que os usuários forneçam informações por meio de formulários, como o envio de mensagens e o cadastro de atividades. Caso essas entradas não sejam adequadamente validadas, o sistema poderá receber dados incompatíveis com os limites definidos, ocasionando erros de processamento, consumo desnecessário de memória ou problemas no banco de dados. O teste busca verificar se as restrições de entrada funcionam corretamente. |
+| **Pré-condições** | O sistema deve estar disponível em ambiente de testes. Deve existir um usuário autorizado a acessar os formulários selecionados. Os limites esperados para os campos deverão ser identificados antes da execução. |
+| **Dados de Entrada** | Mensagem fictícia com tamanho permitido.<br>Mensagem ligeiramente superior ao limite definido.<br>Descrição de atividade válida.<br>Descrição ligeiramente superior ao limite permitido. |
+| **Passos para Execução** | 1. Realizar login com uma conta autorizada.<br>2. Acessar a funcionalidade de mensagens.<br>3. Inserir um texto que respeite os limites permitidos.<br>4. Enviar a mensagem e verificar se a operação é concluída.<br>5. Preparar um texto ligeiramente superior ao limite definido.<br>6. Tentar enviar o conteúdo e observar o comportamento do sistema.<br>7. Verificar se uma mensagem de validação é apresentada.<br>8. Acessar a funcionalidade de cadastro de atividades.<br>9. Repetir o procedimento no campo de descrição.<br>10. Confirmar se entradas inválidas foram rejeitadas pelo servidor.<br>11. Registrar os resultados. |
+| **Resultado Esperado** | O sistema deverá aceitar informações que respeitem os limites estabelecidos e rejeitar entradas inválidas ou superiores aos limites definidos. A validação deverá ocorrer também no servidor, impedindo o armazenamento indevido de dados. As operações não deverão provocar travamentos ou erros inesperados. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Capturas dos formulários e das mensagens de validação. |
-| **Observações** | Os limites devem ser obtidos das regras existentes ou definidos previamente. Não devem ser utilizados arquivos ou entradas de tamanho extremo. |
+| **Evidências** | Capturas dos formulários utilizados, das mensagens de validação e dos resultados apresentados após as tentativas de envio. |
+| **Observações** | Caso algum campo não possua limite definido, essa situação poderá ser registrada como oportunidade de melhoria. Não devem ser utilizadas entradas extremamente grandes com o objetivo de provocar esgotamento de memória ou armazenamento. |
 
 ---
 
-# CT-018 — Verificar Desempenho das Consultas ao Banco de Dados
+# CT-018 — Verificar Desempenho e Estabilidade das Consultas ao Banco de Dados
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
 | **Código do Teste** | CT-018 |
-| **Nome do Teste** | Verificar Desempenho das Consultas ao Banco de Dados |
+| **Nome do Teste** | Verificar Desempenho e Estabilidade das Consultas ao Banco de Dados |
 | **Responsável** | A definir |
 | **Data do Teste** | A preencher |
 | **Versão do Sistema** | A preencher |
-| **Módulo/Tela** | Turmas / Atividades / Gerenciamento de Usuários |
-| **Tipo de Teste** | Desempenho / Segurança / Disponibilidade |
+| **Módulo/Tela** | Banco de Dados / Turmas / Atividades / Gerenciamento de Usuários |
+| **Tipo de Teste** | Segurança / Desempenho / Disponibilidade |
 | **Prioridade** | Alta |
 
 ## Descrição do Cenário
 
 | Campo | Valor |
 |---|---|
-| **Código do Teste** | CT-018 |
-| **Objetivo do Teste** | Verificar se operações que consultam o banco de dados são executadas de maneira eficiente e não apresentam falhas que comprometam a disponibilidade do sistema. |
-| **Explicação da Tela** | Funcionalidades que dependem de consultas ao banco de dados para apresentar registros acadêmicos e administrativos. |
-| **Pré-condições** | O banco de dados de testes deve estar disponível e possuir registros fictícios de usuários, turmas e atividades. |
-| **Dados de Entrada** | Contas de teste; turmas cadastradas; atividades fictícias; registros de usuários. |
-| **Passos para Execução** | 1. Realizar login em uma conta autorizada.<br>2. Acessar a página de turmas.<br>3. Verificar o carregamento dos registros.<br>4. Acessar a página de atividades.<br>5. Verificar o carregamento das informações.<br>6. Repetir a observação no gerenciamento de usuários com uma conta administrativa.<br>7. Registrar os tempos de resposta.<br>8. Consultar os registros de erros e indicadores de desempenho disponíveis no ambiente.<br>9. Identificar possíveis operações que apresentem lentidão. |
-| **Resultado Esperado** | As consultas devem ser concluídas sem erros inesperados, respeitando os critérios de desempenho definidos para o ambiente de testes. |
+| **Objetivo do Teste** | Avaliar o desempenho das funcionalidades que dependem de consultas ao banco de dados, identificando possíveis atrasos, falhas de conexão ou operações que consumam recursos de maneira desproporcional. |
+| **Explicação da Tela** | O banco de dados MySQL é responsável pelo armazenamento de informações essenciais ao funcionamento do ÂNCORA, incluindo usuários, turmas, atividades e outros registros acadêmicos. Sempre que um usuário consulta essas informações, a aplicação precisa realizar operações para recuperar os dados correspondentes. Consultas pouco eficientes podem provocar lentidão e comprometer a disponibilidade do sistema, principalmente quando diferentes funcionalidades dependem do mesmo serviço. |
+| **Pré-condições** | O banco de dados de testes deverá estar disponível e possuir informações fictícias previamente cadastradas. Será necessário utilizar contas autorizadas para acessar as funcionalidades selecionadas. O ambiente deverá permitir a observação dos tempos de resposta e, quando possível, de informações técnicas sobre o processamento. |
+| **Dados de Entrada** | Conta administrativa de teste.<br>Conta de professor.<br>Usuários previamente cadastrados.<br>Turmas fictícias.<br>Atividades acadêmicas cadastradas. |
+| **Passos para Execução** | 1. Verificar se o ambiente de testes está funcionando normalmente.<br>2. Realizar login com uma conta autorizada.<br>3. Acessar a página de turmas e observar o carregamento dos registros.<br>4. Registrar o tempo de resposta apresentado.<br>5. Acessar a página de atividades acadêmicas.<br>6. Observar se todas as informações são apresentadas corretamente.<br>7. Realizar login com uma conta administrativa.<br>8. Abrir a funcionalidade de gerenciamento de usuários.<br>9. Verificar o carregamento da listagem.<br>10. Registrar os tempos das operações realizadas.<br>11. Consultar registros de erros e indicadores disponíveis no ambiente.<br>12. Comparar os resultados e identificar possíveis problemas de desempenho. |
+| **Resultado Esperado** | O sistema deverá executar as consultas necessárias sem apresentar falhas inesperadas ou interrupções de conexão. As informações deverão ser carregadas corretamente e os tempos de resposta deverão respeitar os critérios previamente definidos para o ambiente. Caso existam operações significativamente mais lentas, elas deverão ser identificadas para análise posterior. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Capturas das páginas consultadas, registros de tempo de resposta e eventuais logs de erro. |
-| **Observações** | A análise de CPU, memória e consultas SQL dependerá das ferramentas de monitoramento disponíveis no ambiente. |
+| **Evidências** | Capturas das funcionalidades consultadas, registros de tempo de resposta, eventuais mensagens de erro e informações de monitoramento disponíveis. |
+| **Observações** | Recomenda-se registrar a quantidade de usuários, turmas e atividades cadastradas antes do teste. O objetivo é observar a eficiência das consultas em condições normais, sem executar solicitações excessivas ao banco de dados. |
 
 ---
 
-# CT-019 — Verificar Estabilidade das Reservas de Espaços
+# CT-019 — Verificar Tratamento de Falhas e Recuperação do Sistema
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
 | **Código do Teste** | CT-019 |
-| **Nome do Teste** | Verificar Estabilidade das Reservas de Espaços |
+| **Nome do Teste** | Verificar Tratamento de Falhas e Recuperação do Sistema |
 | **Responsável** | A definir |
 | **Data do Teste** | A preencher |
 | **Versão do Sistema** | A preencher |
-| **Módulo/Tela** | Reservas de Espaços |
-| **Tipo de Teste** | Funcional / Segurança / Disponibilidade |
-| **Prioridade** | Média |
-
-## Descrição do Cenário
-
-| Campo | Valor |
-|---|---|
-| **Objetivo do Teste** | Verificar se o sistema trata adequadamente solicitações de reserva e possíveis conflitos de horário, sem apresentar travamentos ou inconsistências. |
-| **Explicação da Tela** | Funcionalidade responsável pelo gerenciamento de reservas de espaços institucionais. |
-| **Pré-condições** | Deve existir pelo menos um espaço fictício cadastrado e usuários autorizados a realizar reservas. |
-| **Dados de Entrada** | Laboratório de Informática; data futura de teste; horário disponível; duas contas autorizadas. |
-| **Passos para Execução** | 1. Realizar login com o primeiro usuário.<br>2. Acessar a página de reservas.<br>3. Selecionar um espaço disponível.<br>4. Registrar uma reserva para uma data e horário determinados.<br>5. Realizar login com outro usuário autorizado.<br>6. Tentar reservar o mesmo espaço no mesmo horário.<br>7. Verificar a resposta apresentada.<br>8. Consultar a listagem de reservas.<br>9. Registrar possíveis erros ou inconsistências. |
-| **Resultado Esperado** | O sistema deve tratar os conflitos de reserva conforme as regras definidas, sem apresentar travamentos ou comprometer a integridade dos registros. |
-| **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
-| **Evidências** | Capturas do calendário ou listagem de reservas e das mensagens apresentadas. |
-| **Observações** | O teste avalia o tratamento de conflitos e a estabilidade da funcionalidade, contribuindo indiretamente para a análise de disponibilidade. |
-
----
-
-# CT-020 — Verificar Tratamento de Falha do Banco de Dados
-
-## Informações Gerais do Teste
-
-| Campo | Valor |
-|---|---|
-| **Código do Teste** | CT-020 |
-| **Nome do Teste** | Verificar Tratamento de Falha do Banco de Dados |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
-| **Módulo/Tela** | Banco de Dados / Funcionalidades Gerais |
-| **Tipo de Teste** | Segurança / Disponibilidade |
-| **Prioridade** | Crítica |
-
-## Descrição do Cenário
-
-| Campo | Valor |
-|---|---|
-| **Objetivo do Teste** | Verificar como o ÂNCORA se comporta quando o banco de dados apresenta uma indisponibilidade controlada em ambiente isolado. |
-| **Explicação da Tela** | Funcionalidades que dependem da conexão com o banco de dados para recuperar e armazenar informações. |
-| **Pré-condições** | O sistema deve estar instalado em ambiente local isolado. Deve existir uma cópia de segurança dos dados de teste e possibilidade de restaurar o funcionamento do banco de dados. |
-| **Dados de Entrada** | Instalação local do ÂNCORA; banco de dados fictício; conta de teste; procedimento autorizado de simulação de indisponibilidade. |
-| **Passos para Execução** | 1. Verificar se o sistema funciona normalmente.<br>2. Realizar uma cópia de segurança dos dados de teste.<br>3. Registrar o comportamento inicial da aplicação.<br>4. Simular uma indisponibilidade do banco de dados utilizando os recursos administrativos do ambiente local.<br>5. Acessar uma página que dependa do banco de dados.<br>6. Observar o comportamento e a mensagem apresentada.<br>7. Registrar eventuais erros encontrados.<br>8. Restaurar o funcionamento do banco de dados. |
-| **Resultado Esperado** | O sistema deve tratar a falha de maneira controlada, sem apresentar informações sensíveis aos usuários ou provocar alterações indevidas nos dados. |
-| **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
-| **Evidências** | Capturas do comportamento da aplicação durante a falha e registros técnicos disponíveis. |
-| **Observações** | Este teste deve ser realizado exclusivamente em ambiente local ou isolado. Não interromper o banco de dados da hospedagem pública. |
-
----
-
-# CT-021 — Verificar Recuperação após Indisponibilidade
-
-## Informações Gerais do Teste
-
-| Campo | Valor |
-|---|---|
-| **Código do Teste** | CT-021 |
-| **Nome do Teste** | Verificar Recuperação após Indisponibilidade |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
-| **Módulo/Tela** | Banco de Dados / Dashboard / Atividades |
+| **Módulo/Tela** | Banco de Dados / Dashboard / Funcionalidades Gerais |
 | **Tipo de Teste** | Segurança / Recuperação / Disponibilidade |
 | **Prioridade** | Crítica |
 
@@ -306,48 +262,16 @@ Os testes têm como finalidade identificar possíveis limitações de disponibil
 
 | Campo | Valor |
 |---|---|
-| **Objetivo do Teste** | Verificar se o sistema recupera seu funcionamento normal após a restauração de um componente que apresentou uma indisponibilidade controlada. |
-| **Explicação da Tela** | Páginas e funcionalidades que dependem dos serviços essenciais do ÂNCORA. |
-| **Pré-condições** | Deve existir um ambiente local isolado no qual uma dependência tenha sido temporariamente desativada durante um teste autorizado. |
-| **Dados de Entrada** | Instalação local do sistema; banco de dados de teste; conta de usuário; dependência previamente restaurada. |
-| **Passos para Execução** | 1. Concluir a simulação de falha do teste CT-020.<br>2. Restaurar o funcionamento normal do banco de dados.<br>3. Verificar se a conexão foi restabelecida.<br>4. Acessar a página de login.<br>5. Realizar login com uma conta de teste.<br>6. Acessar o dashboard.<br>7. Consultar turmas e atividades previamente cadastradas.<br>8. Verificar se os dados continuam disponíveis e consistentes.<br>9. Registrar o comportamento observado. |
-| **Resultado Esperado** | O sistema deve voltar a apresentar suas funcionalidades corretamente após a restauração da dependência, sem inconsistências nos registros de teste. |
+| **Objetivo do Teste** | Verificar como o ÂNCORA se comporta diante de uma indisponibilidade controlada de um serviço essencial e avaliar se a aplicação consegue recuperar seu funcionamento após a restauração desse serviço, sem comprometer os dados armazenados. |
+| **Explicação da Tela** | O funcionamento do ÂNCORA depende de componentes essenciais, como o servidor da aplicação e o banco de dados MySQL. Quando um desses serviços apresenta falhas, determinadas funcionalidades podem deixar de responder ou apresentar mensagens de erro. Um sistema confiável deve tratar essas situações de maneira controlada e permitir a retomada das operações após o restabelecimento da infraestrutura. Esse teste busca analisar tanto o comportamento durante a falha quanto a recuperação posterior. |
+| **Pré-condições** | O sistema deverá estar instalado em ambiente local ou isolado, com acesso administrativo aos serviços necessários. O banco de dados deverá conter informações fictícias e possuir uma cópia de segurança. O responsável deverá ter condições de restaurar o funcionamento do serviço antes de iniciar a simulação. |
+| **Dados de Entrada** | Instalação local do ÂNCORA.<br>Banco de dados MySQL de teste.<br>Conta fictícia de usuário.<br>Turmas e atividades previamente cadastradas.<br>Procedimento autorizado para simular e restaurar uma indisponibilidade. |
+| **Passos para Execução** | 1. Iniciar o ambiente local do ÂNCORA.<br>2. Verificar se o sistema está funcionando corretamente.<br>3. Realizar login utilizando uma conta de teste.<br>4. Consultar uma turma e uma atividade previamente cadastradas.<br>5. Registrar o funcionamento inicial e confirmar a existência de uma cópia de segurança.<br>6. Em ambiente isolado, simular uma indisponibilidade do banco de dados utilizando os controles administrativos locais.<br>7. Tentar acessar uma funcionalidade que dependa do serviço indisponível.<br>8. Observar a mensagem de erro ou o comportamento apresentado pela aplicação.<br>9. Registrar o resultado da tentativa de acesso.<br>10. Restaurar o funcionamento normal do banco de dados.<br>11. Acessar novamente o ÂNCORA.<br>12. Realizar login e consultar os mesmos registros utilizados inicialmente.<br>13. Verificar se as informações continuam disponíveis e consistentes.<br>14. Registrar os resultados e eventuais problemas encontrados. |
+| **Resultado Esperado** | Durante a indisponibilidade controlada, o sistema deverá tratar a falha de maneira adequada, evitando a exposição de informações técnicas sensíveis ou alterações indevidas nos dados. Após a restauração do serviço, as funcionalidades deverão voltar a operar normalmente, permitindo o acesso aos registros existentes sem inconsistências decorrentes do procedimento. |
 | **Resultado Obtido** | A preencher após a execução. |
 | **Status** | **Não executado.** |
-| **Evidências** | Capturas da aplicação após a recuperação e registros de possíveis erros. |
-| **Observações** | O resultado deve ser comparado com o funcionamento inicial registrado antes da simulação de falha. |
-
----
-
-# CT-022 — Verificar Tratamento de Operações Repetidas
-
-## Informações Gerais do Teste
-
-| Campo | Valor |
-|---|---|
-| **Código do Teste** | CT-022 |
-| **Nome do Teste** | Verificar Tratamento de Operações Repetidas |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
-| **Módulo/Tela** | Cadastro de Atividades / Mensagens / Reservas |
-| **Tipo de Teste** | Funcional / Segurança / Disponibilidade |
-| **Prioridade** | Média |
-
-## Descrição do Cenário
-
-| Campo | Valor |
-|---|---|
-| **Objetivo do Teste** | Verificar se operações repetidas acidentalmente são tratadas de maneira adequada, evitando processamento desnecessário e duplicação indevida de registros. |
-| **Explicação da Tela** | Formulários e funcionalidades responsáveis pelo envio ou armazenamento de informações no sistema. |
-| **Pré-condições** | Deve existir uma conta autorizada a utilizar a funcionalidade selecionada. O teste deve ser realizado com dados fictícios. |
-| **Dados de Entrada** | Atividade fictícia; formulário de cadastro; conta de professor; dados de teste. |
-| **Passos para Execução** | 1. Realizar login como professor.<br>2. Acessar a página de criação de atividades.<br>3. Preencher os campos com informações fictícias.<br>4. Acionar o botão de cadastro e observar o processamento.<br>5. Verificar o comportamento caso ocorra uma segunda tentativa de envio do mesmo formulário.<br>6. Consultar a listagem de atividades.<br>7. Verificar se foram criados registros duplicados indevidamente.<br>8. Observar a resposta e a estabilidade da interface.<br>9. Registrar os resultados. |
-| **Resultado Esperado** | O sistema deve tratar adequadamente o reenvio de formulários, conforme as regras da funcionalidade, evitando duplicações involuntárias e processamento desnecessário. |
-| **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
-| **Evidências** | Capturas do formulário, da mensagem de confirmação e da listagem de atividades. |
-| **Observações** | O teste deve utilizar poucas operações manuais e não deve gerar solicitações automatizadas em grande quantidade. |
+| **Evidências** | Capturas do funcionamento inicial, da mensagem apresentada durante a falha e do sistema após a recuperação. Registros dos erros identificados e da confirmação de integridade dos dados. |
+| **Observações** | Este teste deverá ser executado exclusivamente em ambiente local ou isolado. Não deverá ser realizada qualquer interrupção no banco de dados ou nos serviços da hospedagem pública do ÂNCORA. |
 
 ---
 
@@ -356,52 +280,64 @@ Os testes têm como finalidade identificar possíveis limitações de disponibil
 | Código | Funcionalidade | Tipo | Prioridade | Status |
 |---|---|---|---|---|
 | **CT-013** | Solicitações Repetitivas de Login | Segurança / Disponibilidade | Alta | **Não executado** |
-| **CT-014** | Disponibilidade do Sistema de Mensagens | Funcional / Segurança / Disponibilidade | Alta | **Não executado** |
-| **CT-015** | Desempenho na Consulta de Atividades | Funcional / Desempenho / Disponibilidade | Alta | **Não executado** |
-| **CT-016** | Acesso de Diferentes Usuários | Funcional / Desempenho / Disponibilidade | Alta | **Não executado** |
-| **CT-017** | Validação dos Limites de Entrada | Segurança / Funcional | Alta | **Não executado** |
-| **CT-018** | Desempenho das Consultas ao Banco de Dados | Desempenho / Segurança / Disponibilidade | Alta | **Não executado** |
-| **CT-019** | Estabilidade das Reservas de Espaços | Funcional / Segurança / Disponibilidade | Média | **Não executado** |
-| **CT-020** | Tratamento de Falha do Banco de Dados | Segurança / Disponibilidade | Crítica | **Não executado** |
-| **CT-021** | Recuperação após Indisponibilidade | Segurança / Recuperação / Disponibilidade | Crítica | **Não executado** |
-| **CT-022** | Tratamento de Operações Repetidas | Funcional / Segurança / Disponibilidade | Média | **Não executado** |
+| **CT-014** | Estabilidade do Sistema de Mensagens | Funcional / Segurança / Disponibilidade | Alta | **Não executado** |
+| **CT-015** | Desempenho das Atividades Acadêmicas | Funcional / Desempenho / Disponibilidade | Alta | **Não executado** |
+| **CT-016** | Acesso Simultâneo de Usuários | Funcional / Desempenho / Disponibilidade | Alta | **Não executado** |
+| **CT-017** | Validação dos Limites de Entrada | Funcional / Segurança / Disponibilidade | Alta | **Não executado** |
+| **CT-018** | Consultas ao Banco de Dados | Segurança / Desempenho / Disponibilidade | Alta | **Não executado** |
+| **CT-019** | Tratamento de Falhas e Recuperação | Segurança / Recuperação / Disponibilidade | Crítica | **Não executado** |
 
 ---
 
 # Resultado Geral dos Testes
 
-- **Total de casos de teste:** 10
+- **Total de casos de teste:** 7
 - **Testes aprovados:** 0
 - **Testes reprovados:** 0
 - **Testes parcialmente aprovados:** 0
-- **Testes não executados:** 10
+- **Testes não executados:** 7
 - **Percentual de execução:** 0%
 - **Percentual de aprovação:** Não aplicável até a execução dos testes.
 
 ---
 
+# Critérios de Avaliação
+
+Os resultados deverão ser classificados conforme o comportamento observado durante a execução de cada teste.
+
+- **Aprovado:** o sistema apresentou o comportamento esperado e atendeu aos critérios definidos.
+- **Parcialmente aprovado:** o sistema apresentou o comportamento esperado em parte, mas foram identificadas limitações ou problemas que precisam ser analisados.
+- **Reprovado:** o comportamento observado não correspondeu aos critérios definidos para o teste.
+- **Não executado:** o teste ainda não foi realizado ou não possui evidências suficientes para sua avaliação.
+
+Para avaliar o desempenho e a disponibilidade, também poderão ser observados:
+
+- **Tempo de resposta:** intervalo necessário para o sistema apresentar o resultado de determinada operação.
+- **Estabilidade:** capacidade de continuar funcionando sem travamentos ou falhas inesperadas.
+- **Disponibilidade:** possibilidade de acessar as funcionalidades quando necessário.
+- **Tratamento de erros:** comportamento apresentado diante de entradas inválidas ou falhas de serviços.
+- **Recuperação:** capacidade de retomar o funcionamento após o restabelecimento de uma dependência.
+- **Consumo de recursos:** utilização de processamento, memória e conexões, quando existirem ferramentas adequadas de monitoramento.
+
+Os limites aceitáveis e os critérios específicos deverão ser definidos antes da execução, considerando as características do ambiente de testes.
+
+---
+
 # Considerações Finais
 
-Os testes relacionados à categoria **Denial of Service** da metodologia STRIDE têm como objetivo avaliar aspectos da disponibilidade e da estabilidade das principais funcionalidades do ÂNCORA.
+Os testes apresentados têm como objetivo avaliar aspectos da disponibilidade do **ÂNCORA — Sistema de Gestão Acadêmica**, utilizando como referência a categoria **Denial of Service** da metodologia STRIDE.
 
-Os procedimentos propostos abrangem o sistema de autenticação, as mensagens, as atividades acadêmicas, as consultas ao banco de dados, as reservas de espaços e a recuperação após falhas.
+A análise considera funcionalidades essenciais para o funcionamento da plataforma, como autenticação, mensagens, atividades acadêmicas, gerenciamento de informações e conexão com o banco de dados.
 
-Cada teste deverá ser executado em ambiente autorizado, registrando os resultados reais obtidos e as evidências correspondentes.
+A realização dos procedimentos permitirá observar o comportamento da aplicação em diferentes situações controladas, identificando possíveis limitações que possam afetar a experiência dos usuários e a continuidade das operações.
 
-Para cada caso de teste, deverão ser anexadas capturas de tela ou registros técnicos que demonstrem o comportamento apresentado pelo sistema.
+Além disso, os testes contribuirão para verificar se o sistema possui mecanismos adequados de validação, tratamento de erros e recuperação após falhas.
 
-Os resultados poderão ser classificados como:
+Para cada caso de teste, deverão ser registrados os resultados reais, acompanhados de evidências que permitam verificar o comportamento apresentado pela aplicação.
 
-- **Aprovado:** o comportamento observado corresponde aos critérios definidos.
-- **Parcialmente aprovado:** a funcionalidade apresenta o comportamento esperado, mas existem limitações ou melhorias necessárias.
-- **Reprovado:** o comportamento observado não corresponde aos critérios estabelecidos.
-- **Não executado:** o teste ainda não foi realizado.
+É importante destacar que esses procedimentos avaliam aspectos específicos de disponibilidade e estabilidade, não constituindo uma simulação completa de ataques DoS ou DDoS.
 
-Nos casos em que forem identificados problemas, as informações deverão ser registradas para análise e possíveis correções.
-
-É importante destacar que os testes propostos não representam uma simulação completa de ataques DoS ou DDoS e não garantem proteção contra essas ameaças.
-
-Entretanto, sua realização contribui para identificar possíveis limitações, avaliar mecanismos de proteção e planejar melhorias relacionadas à disponibilidade da plataforma.
+A aprovação dos testes não garante proteção absoluta contra essas ameaças, mas contribui para a identificação de pontos de melhoria e para o desenvolvimento de uma plataforma mais estável e confiável.
 
 ---
 
