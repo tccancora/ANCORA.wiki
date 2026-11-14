@@ -51,13 +51,13 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 
 ---
 
-# CT-018 — Impedir que Alunos Acessem Funcionalidades Exclusivas de Professores
+# CT-017 — Impedir que Alunos Acessem Funcionalidades Exclusivas de Professores
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
-| **Código do Teste** | CT-018 |
+| **Código do Teste** | CT-017 |
 | **Nome do Teste** | Impedir que Alunos Acessem Funcionalidades Exclusivas de Professores |
 | **Módulo/Tela** | Atividades Acadêmicas / Área do Professor |
 | **Tipo de Teste** | Segurança / Controle de Acesso |
@@ -82,13 +82,13 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 
 ---
 
-# CT-019 — Impedir Acesso de Professores ao Gerenciamento Administrativo de Usuários
+# CT-018 — Impedir Acesso de Professores ao Gerenciamento Administrativo de Usuários
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
-| **Código do Teste** | CT-019 |
+| **Código do Teste** | CT-018 |
 | **Nome do Teste** | Impedir Acesso de Professores ao Gerenciamento Administrativo de Usuários |
 | **Módulo/Tela** | Gerenciamento de Usuários / Administração |
 | **Tipo de Teste** | Segurança / Controle de Acesso |
@@ -111,13 +111,13 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 
 ---
 
-# CT-020 — Verificar Restrições Administrativas para Funcionários
+# CT-019 — Verificar Restrições Administrativas para Funcionários
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
-| **Código do Teste** | CT-020 |
+| **Código do Teste** | CT-019 |
 | **Nome do Teste** | Verificar Restrições Administrativas para Funcionários |
 | **Módulo/Tela** | Administração / Gerenciamento de Usuários |
 | **Tipo de Teste** | Segurança / Controle de Acesso |
@@ -140,13 +140,13 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 
 ---
 
-# CT-021 — Verificar Manutenção das Permissões durante o Primeiro Acesso
+# CT-020 — Verificar Manutenção das Permissões durante o Primeiro Acesso
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
-| **Código do Teste** | CT-021 |
+| **Código do Teste** | CT-020 |
 | **Nome do Teste** | Verificar Manutenção das Permissões durante o Primeiro Acesso |
 | **Módulo/Tela** | Cadastro de Usuários / Primeiro Acesso |
 | **Tipo de Teste** | Segurança / Funcional |
@@ -169,13 +169,13 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 
 ---
 
-# CT-022 — Verificar Permissões após a Troca de Usuários no Mesmo Navegador
+# CT-021 — Verificar Permissões após a Troca de Usuários no Mesmo Navegador
 
 ## Informações Gerais do Teste
 
 | Campo | Valor |
 |---|---|
-| **Código do Teste** | CT-022 |
+| **Código do Teste** | CT-021 |
 | **Nome do Teste** | Verificar Permissões após a Troca de Usuários no Mesmo Navegador |
 | **Módulo/Tela** | Login / Logout / Dashboard |
 | **Tipo de Teste** | Segurança / Controle de Acesso |
@@ -202,15 +202,15 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 
 | Código | Funcionalidade | Prioridade | Status |
 |---|---|---|---|
-| **CT-018** | Restrição de Alunos às Funcionalidades de Professores | Alta | **Aprovado** |
-| **CT-019** | Restrição de Professores ao Gerenciamento Administrativo | Crítica | **Aprovado** |
-| **CT-020** | Controle de Permissões de Funcionários | Alta | **Aprovado** |
-| **CT-021** | Manutenção das Permissões no Primeiro Acesso | Alta | **Aprovado** |
-| **CT-022** | Permissões após a Troca de Usuários | Crítica | **Aprovado** |
+| **CT-017** | Restrição de Alunos às Funcionalidades de Professores | Alta | **Aprovado** |
+| **CT-018** | Restrição de Professores ao Gerenciamento Administrativo | Crítica | **Aprovado** |
+| **CT-019** | Controle de Permissões de Funcionários | Alta | **Aprovado** |
+| **CT-020** | Manutenção das Permissões no Primeiro Acesso | Alta | **Aprovado** |
+| **CT-021** | Permissões após a Troca de Usuários | Crítica | **Aprovado** |
 
 ---
 
-# 7. Considerações Finais
+# 5. Considerações Finais
 
 Os testes relacionados à categoria **Elevation of Privilege** da metodologia STRIDE foram elaborados para avaliar os mecanismos de controle de acesso utilizados no ÂNCORA.
 
