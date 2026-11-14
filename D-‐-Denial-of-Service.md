@@ -1,13 +1,7 @@
 
-# Formulário de Testes de Segurança — STRIDE D (Denial of Service)
+# STRIDE D (Denial of Service)
 
 ---
-
-**Sistema:** ÂNCORA — Ambiente de Gestão, Controle e Organização de Recursos Acadêmicos
-
-**Categoria STRIDE:** D — Denial of Service (Negação de Serviço)
-
-**Tipo de Avaliação:** Segurança, Disponibilidade e Desempenho
 
 ## 1. Introdução
 
