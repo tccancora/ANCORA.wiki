@@ -78,6 +78,7 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **Observações** | A ausência de botões na interface não comprova, isoladamente, que o sistema está protegido. É importante verificar se o servidor também impede o acesso não autorizado. Não é necessário modificar códigos ou utilizar ferramentas externas. |
 <img width="1920" height="1080" alt="1_Aluno_Inicio" src="https://github.com/user-attachments/assets/de83462f-71e6-49e9-a3ee-5f1b6e97bdfb" />
 
+
 ---
 
 # CT-019 — Impedir Acesso de Professores ao Gerenciamento Administrativo de Usuários
