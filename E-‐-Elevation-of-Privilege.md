@@ -76,6 +76,7 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **Resultado Obtido** | O aluno não tem acesso à funcionalidades relacionadas a administração. |
 | **Evidências** | Captura da área de atividades na conta do professor, captura da mesma área na conta do aluno e registro do comportamento apresentado durante a tentativa de acesso à página restrita. |
 | **Observações** | A ausência de botões na interface não comprova, isoladamente, que o sistema está protegido. É importante verificar se o servidor também impede o acesso não autorizado. Não é necessário modificar códigos ou utilizar ferramentas externas. |
+<img width="1919" height="1079" alt="1_Aluno_Inicio" src="https://github.com/user-attachments/assets/de83462f-71e6-49e9-a3ee-5f1b6e97bdfb" />
 
 ---
 
@@ -104,6 +105,7 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **Resultado Obtido** | O professor não tem acesso à funcionalidades relacionadas a administração. |
 | **Evidências** | Captura da área administrativa acessada pelo administrador e captura do comportamento apresentado quando a mesma página é solicitada pela conta de professor. |
 | **Observações** | Este teste é considerado crítico porque o gerenciamento de usuários pode envolver a atribuição de permissões. O bloqueio deverá ocorrer no servidor, não apenas pela ocultação de opções na interface. |
+<img width="1919" height="1079" alt="1_Professor_Inicio" src="https://github.com/user-attachments/assets/886fad50-116e-438a-ace3-7750099fb25f" />
 
 ---
 
@@ -132,6 +134,7 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **Resultado Obtido** | O funcionário não tem acesso à funcionalidades relacionadas a administração. |
 | **Evidências** | Captura do painel de funcionário, captura da funcionalidade administrativa utilizada como referência e registro da tentativa de acesso não autorizado. |
 | **Observações** | É necessário confirmar previamente quais funcionalidades são exclusivas dos administradores, pois determinadas operações podem ser compartilhadas entre perfis conforme as regras da instituição. |
+<img width="1919" height="1079" alt="1_Funcionario_Inicio" src="https://github.com/user-attachments/assets/97c1b88e-214a-47ad-a9af-2dd28dc72103" />
 
 ---
 
@@ -160,6 +163,7 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **Resultado Obtido** | O usuário não pode modificar suas permissões dentro do sistema. |
 | **Evidências** | Captura do cadastro com o perfil de aluno, captura da conclusão do primeiro acesso e imagem do dashboard apresentado ao usuário após a autenticação. |
 | **Observações** | Caso o sistema permita alterar dados pessoais durante o primeiro acesso, essas alterações não deverão modificar o nível de privilégio da conta. |
+<img width="1919" height="1079" alt="4_Tela_Inicial_Primeiro_Acesso" src="https://github.com/user-attachments/assets/47328b7e-915f-4aca-a7b4-6bf97a4a8164" />
 
 ---
 
@@ -188,6 +192,7 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **Resultado Obtido** | Mesmo após o logout, uma nova sessão não tem acesso às permissoões da sessão anterior. |
 | **Evidências** | Captura do dashboard administrativo, captura da tela do aluno após o novo login e registro do comportamento apresentado ao tentar acessar a página administrativa. |
 | **Observações** | Este teste é especialmente importante em computadores compartilhados, como equipamentos de laboratórios escolares. A exibição de uma página armazenada no histórico do navegador não comprova, isoladamente, uma falha: é necessário verificar se o servidor realmente permite operações restritas. |
+<img width="1919" height="1079" alt="1_Administrador_Inicio" src="https://github.com/user-attachments/assets/cadd5aa3-9071-4e36-badf-84943ee8c811" />
 
 ---
 
