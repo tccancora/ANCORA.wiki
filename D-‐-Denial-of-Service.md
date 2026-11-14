@@ -157,10 +157,12 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Dados de Entrada** | Conta fictícia de professor.<br>Conta fictícia de aluno.<br>Dois navegadores ou dispositivos.<br>Turmas e atividades disponíveis para consulta. |
 | **Passos para Execução** | 1. Abrir o ÂNCORA em um computador ou navegador.<br>2. Realizar login com a conta do professor.<br>3. Abrir o sistema em outro navegador ou dispositivo.<br>4. Realizar login com a conta do aluno.<br>5. Na conta do professor, acessar a página de turmas.<br>6. Na conta do aluno, acessar a página de atividades.<br>7. Navegar normalmente pelas funcionalidades em ambas as contas.<br>8. Verificar se os dois usuários conseguem continuar utilizando o sistema.<br>9. Registrar possíveis erros, atrasos ou desconexões. |
 | **Resultado Esperado** | O sistema deve permitir que as duas contas utilizem suas funcionalidades normalmente, mantendo as sessões independentes e as páginas disponíveis, sem travamentos ou interrupções inesperadas. |
-| **Resultado Obtido** | A preencher após a execução. |
+| **Resultado Obtido** | Os dois usuários conseguiram utilizar o sistema simultaneamente. |
 | **Evidências** | Capturas das duas sessões conectadas, mostrando o acesso às funcionalidades correspondentes a cada perfil. |
 | **Observações** | Esse teste avalia apenas o acesso simultâneo básico. Para analisar a capacidade de atender grandes quantidades de usuários, seriam necessários testes de carga específicos em ambiente apropriado. |
 <img width="1919" height="500" alt="1_Administrador_Inicio" src="https://github.com/user-attachments/assets/2e9d3562-c0c9-447a-933b-72010d82fb8f" />
+
+---
 
 <img width="1919" height="500" alt="1_Aluno_Inicio" src="https://github.com/user-attachments/assets/952cf6a8-2731-47da-9bf1-9bdf025b47e8" />
 
