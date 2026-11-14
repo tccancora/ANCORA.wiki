@@ -207,3 +207,19 @@ Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas ao
 | **CT-020** | Controle de Permissões de Funcionários | Alta | **Aprovado** |
 | **CT-021** | Manutenção das Permissões no Primeiro Acesso | Alta | **Aprovado** |
 | **CT-022** | Permissões após a Troca de Usuários | Crítica | **Aprovado** |
+
+---
+
+# 7. Considerações Finais
+
+Os testes relacionados à categoria **Elevation of Privilege** da metodologia STRIDE foram elaborados para avaliar os mecanismos de controle de acesso utilizados no ÂNCORA.
+
+Como a plataforma possui diferentes perfis de usuários, é fundamental garantir que cada pessoa tenha acesso somente às funcionalidades necessárias para realizar suas atividades.
+
+A análise considera situações em que alunos, professores ou funcionários poderiam tentar acessar recursos com permissões superiores às suas, além de verificar a manutenção dessas permissões durante processos de autenticação e primeiro acesso.
+
+A execução dos testes permitirá identificar possíveis falhas na separação de perfis e avaliar se as restrições são aplicadas corretamente pelo sistema.
+
+Os resultados obtidos deverão ser documentados com capturas de tela e descrições dos comportamentos apresentados, permitindo identificar oportunidades de melhoria e registrar possíveis correções.
+
+Dessa forma, o estudo de Elevation of Privilege contribui para fortalecer o controle de acesso, reduzir os riscos de utilização indevida de funcionalidades e aumentar a segurança das informações acadêmicas e administrativas armazenadas no ÂNCORA.
