@@ -1,4 +1,62 @@
 
+# Formulário de Testes de Segurança — STRIDE E (Elevation of Privilege)
+
+---
+
+**Sistema:** ÂNCORA — Ambiente de Gestão, Controle e Organização de Recursos Acadêmicos
+
+**Categoria STRIDE:** E — Elevation of Privilege (Elevação de Privilégios)
+
+**Tipo de Avaliação:** Segurança e Controle de Acesso
+
+## 1. Introdução
+
+O **Elevation of Privilege**, ou **Elevação de Privilégios**, é a sexta e última categoria da metodologia STRIDE, utilizada para identificar possíveis ameaças à segurança de sistemas computacionais.
+
+Essa ameaça ocorre quando um usuário consegue obter permissões superiores às que foram originalmente concedidas, permitindo o acesso a funcionalidades, informações ou operações que deveriam estar restritas a outros perfis.
+
+O principal aspecto de segurança relacionado à elevação de privilégios é o **controle de acesso**, responsável por determinar quais operações cada usuário está autorizado a realizar.
+
+Em aplicações web, essa ameaça pode ocorrer quando o sistema não verifica corretamente as permissões, permitindo, por exemplo, que um usuário comum acesse páginas administrativas ou execute ações destinadas a perfis com maior nível de autorização.
+
+No projeto **ÂNCORA**, essa categoria possui grande importância, pois a plataforma trabalha com diferentes perfis de usuários, incluindo administradores, professores, funcionários e alunos.
+
+Cada perfil possui responsabilidades e funcionalidades específicas. Dessa forma, é fundamental garantir que os usuários utilizem apenas os recursos para os quais possuem autorização.
+
+Por exemplo, um aluno não deve conseguir criar atividades em nome de um professor, assim como um funcionário não deve conseguir alterar configurações administrativas sem possuir as permissões necessárias.
+
+Caso essas restrições não sejam aplicadas corretamente, informações e operações importantes da instituição poderão ser comprometidas.
+
+Por esse motivo, foram elaborados cinco testes para verificar se o ÂNCORA respeita as permissões atribuídas aos diferentes perfis e impede tentativas de acesso a funcionalidades restritas.
+
+Os procedimentos apresentados foram planejados para serem realizados manualmente, utilizando contas fictícias e sem a necessidade de ferramentas avançadas de segurança.
+
+---
+
+## 2. Objetivo Geral dos Testes
+
+Verificar se o sistema ÂNCORA aplica corretamente as permissões atribuídas aos diferentes perfis de usuários, impedindo que contas com privilégios limitados acessem funcionalidades ou executem operações para as quais não possuem autorização.
+
+### Objetivos específicos
+
+- Verificar se alunos conseguem acessar funcionalidades exclusivas de professores.
+- Avaliar se professores possuem acesso indevido às funções administrativas.
+- Verificar se funcionários conseguem realizar operações reservadas aos administradores.
+- Confirmar se as permissões dos usuários são mantidas durante o primeiro acesso.
+- Avaliar se o sistema atualiza corretamente as permissões quando diferentes usuários utilizam o mesmo navegador.
+
+## 3. Funcionalidades Testadas
+
+| Funcionalidade | O que será avaliado |
+|---|---|
+| **Área do Professor** | Restrição de funcionalidades exclusivas dos professores para contas de alunos. |
+| **Gerenciamento de Usuários** | Restrição do acesso administrativo para contas de professores. |
+| **Administração do Sistema** | Controle das permissões dos funcionários em relação às funções administrativas. |
+| **Primeiro Acesso** | Manutenção do perfil e das permissões atribuídas durante o cadastro. |
+| **Autenticação e Sessões** | Atualização e separação das permissões após a troca de usuários. |
+
+---
+
 # CT-018 — Impedir que Alunos Acessem Funcionalidades Exclusivas de Professores
 
 ## Informações Gerais do Teste
