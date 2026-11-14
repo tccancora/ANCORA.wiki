@@ -43,7 +43,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Mensagens** | Funcionamento e estabilidade durante a comunicação entre usuários. |
 | **Atividades** | Carregamento e apresentação das informações acadêmicas. |
 | **Acesso de usuários** | Funcionamento do sistema com duas contas conectadas. |
-| **Formulários** | Validação de entradas e tratamento de informações acima dos limites definidos. |
 
 > **Observação:** os testes deverão ser realizados preferencialmente na versão local ou em um ambiente de testes autorizado, utilizando contas e informações fictícias.
 
@@ -57,9 +56,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 |---|---|
 | **Código do Teste** | CT-013 |
 | **Nome do Teste** | Verificar o Comportamento do Login após Tentativas Incorretas |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
 | **Módulo/Tela** | Login |
 | **Tipo de Teste** | Segurança / Disponibilidade |
 | **Prioridade** | Alta |
@@ -75,7 +71,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Passos para Execução** | 1. Abrir a página de login do ÂNCORA.<br>2. Informar o e-mail de uma conta cadastrada.<br>3. Digitar uma senha incorreta e tentar entrar.<br>4. Repetir a tentativa incorreta mais duas vezes, manualmente.<br>5. Observar as mensagens apresentadas pelo sistema.<br>6. Verificar se existe alguma limitação de tentativas.<br>7. Após o procedimento, verificar se o login legítimo continua funcionando conforme as regras de segurança configuradas.<br>8. Registrar os resultados. |
 | **Resultado Esperado** | O sistema deve rejeitar as credenciais incorretas, apresentar mensagens adequadas e permanecer estável. Caso exista algum mecanismo de limitação de tentativas, seu comportamento deverá ser verificado. O acesso legítimo deverá continuar possível conforme as regras de autenticação estabelecidas. |
 | **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
 | **Evidências** | Captura da mensagem apresentada após uma tentativa incorreta e registro do comportamento observado após as tentativas. |
 | **Observações** | A ausência de limitação de tentativas poderá ser registrada como oportunidade de melhoria. Este teste não avalia a resistência do servidor a grandes quantidades de solicitações. |
 
@@ -89,9 +84,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 |---|---|
 | **Código do Teste** | CT-014 |
 | **Nome do Teste** | Verificar a Estabilidade do Sistema de Mensagens |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
 | **Módulo/Tela** | Mensagens / Chat |
 | **Tipo de Teste** | Funcional / Disponibilidade |
 | **Prioridade** | Alta |
@@ -107,7 +99,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Passos para Execução** | 1. Realizar login com uma conta de professor.<br>2. Em outro navegador ou dispositivo, realizar login com uma conta de aluno.<br>3. Abrir uma conversa entre os usuários.<br>4. Enviar uma mensagem utilizando a conta do professor.<br>5. Verificar se a mensagem aparece para o aluno.<br>6. Responder utilizando a conta do aluno.<br>7. Trocar mais algumas mensagens normalmente.<br>8. Verificar se a conversa continua funcionando e se o histórico permanece disponível.<br>9. Registrar os resultados. |
 | **Resultado Esperado** | O sistema deve permitir o envio e a visualização das mensagens sem apresentar travamentos ou falhas inesperadas. As mensagens devem aparecer corretamente para os participantes, e a funcionalidade deve permanecer disponível durante a conversa. |
 | **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
 | **Evidências** | Capturas da conversa nas duas contas, mostrando as mensagens enviadas e recebidas. |
 | **Observações** | Caso alguma mensagem apresente atraso ou não seja exibida corretamente, o comportamento deverá ser registrado para investigação. O teste não envolve o envio excessivo de mensagens. |
 
@@ -121,9 +112,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 |---|---|
 | **Código do Teste** | CT-015 |
 | **Nome do Teste** | Verificar o Carregamento das Atividades Acadêmicas |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
 | **Módulo/Tela** | Atividades Acadêmicas |
 | **Tipo de Teste** | Funcional / Desempenho / Disponibilidade |
 | **Prioridade** | Alta |
@@ -139,7 +127,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Passos para Execução** | 1. Realizar login com uma conta de aluno.<br>2. Acessar a página de atividades acadêmicas.<br>3. Verificar se a listagem aparece corretamente.<br>4. Abrir uma atividade para visualizar suas informações.<br>5. Retornar à listagem principal.<br>6. Acessar outras atividades cadastradas.<br>7. Observar se as páginas carregam sem erros ou travamentos.<br>8. Registrar eventuais atrasos e o comportamento apresentado. |
 | **Resultado Esperado** | O sistema deve apresentar corretamente as atividades cadastradas, permitindo sua consulta sem travamentos ou erros inesperados. Os tempos de carregamento devem ser compatíveis com os critérios de desempenho definidos para o ambiente de teste. |
 | **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
 | **Evidências** | Capturas da listagem de atividades e da visualização de uma atividade específica, acompanhadas do registro de possíveis atrasos. |
 | **Observações** | Caso o carregamento apresente lentidão, deverá ser verificado se o problema está relacionado à conexão, ao servidor ou às consultas realizadas pelo sistema. |
 
@@ -153,9 +140,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 |---|---|
 | **Código do Teste** | CT-016 |
 | **Nome do Teste** | Verificar o Funcionamento com Dois Usuários Conectados |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
 | **Módulo/Tela** | Dashboard / Funcionalidades Gerais |
 | **Tipo de Teste** | Funcional / Disponibilidade |
 | **Prioridade** | Alta |
@@ -171,7 +155,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Passos para Execução** | 1. Abrir o ÂNCORA em um computador ou navegador.<br>2. Realizar login com a conta do professor.<br>3. Abrir o sistema em outro navegador ou dispositivo.<br>4. Realizar login com a conta do aluno.<br>5. Na conta do professor, acessar a página de turmas.<br>6. Na conta do aluno, acessar a página de atividades.<br>7. Navegar normalmente pelas funcionalidades em ambas as contas.<br>8. Verificar se os dois usuários conseguem continuar utilizando o sistema.<br>9. Registrar possíveis erros, atrasos ou desconexões. |
 | **Resultado Esperado** | O sistema deve permitir que as duas contas utilizem suas funcionalidades normalmente, mantendo as sessões independentes e as páginas disponíveis, sem travamentos ou interrupções inesperadas. |
 | **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
 | **Evidências** | Capturas das duas sessões conectadas, mostrando o acesso às funcionalidades correspondentes a cada perfil. |
 | **Observações** | Esse teste avalia apenas o acesso simultâneo básico. Para analisar a capacidade de atender grandes quantidades de usuários, seriam necessários testes de carga específicos em ambiente apropriado. |
 
@@ -185,9 +168,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 |---|---|
 | **Código do Teste** | CT-017 |
 | **Nome do Teste** | Verificar Limites de Texto nos Formulários |
-| **Responsável** | A definir |
-| **Data do Teste** | A preencher |
-| **Versão do Sistema** | A preencher |
 | **Módulo/Tela** | Cadastro de Atividades / Mensagens |
 | **Tipo de Teste** | Segurança / Funcional / Disponibilidade |
 | **Prioridade** | Média |
@@ -217,35 +197,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **CT-014** | Estabilidade do Sistema de Mensagens | Alta | **Não executado** |
 | **CT-015** | Carregamento das Atividades Acadêmicas | Alta | **Não executado** |
 | **CT-016** | Acesso com Dois Usuários Conectados | Alta | **Não executado** |
-| **CT-017** | Limites de Texto nos Formulários | Média | **Não executado** |
-
----
-
-# 5. Resultado Geral dos Testes
-
-- **Total de casos de teste:** 5
-- **Testes aprovados:** 0
-- **Testes reprovados:** 0
-- **Testes não executados:** 5
-- **Percentual de execução:** 0%
-- **Percentual de aprovação:** Não aplicável até a execução dos testes.
-
----
-
-# 6. Critérios de Avaliação
-
-Após a execução, cada teste deverá ser classificado de acordo com o comportamento apresentado pelo sistema.
-
-- **Aprovado:** o comportamento observado corresponde aos resultados esperados e aos critérios previamente definidos.
-- **Parcialmente aprovado:** o sistema funciona, mas apresenta alguma limitação ou comportamento que precisa ser corrigido.
-- **Reprovado:** o sistema não apresenta o comportamento esperado.
-- **Não executado:** o procedimento ainda não foi realizado.
-
-É importante registrar o resultado obtido de maneira objetiva, informando o que aconteceu durante a execução.
-
-Quando possível, deverão ser utilizadas capturas de tela para comprovar os resultados.
-
-A aprovação dos cinco testes demonstra apenas que os cenários avaliados apresentaram comportamento adequado. Ela não garante proteção completa contra ameaças de negação de serviço.
 
 ---
 
