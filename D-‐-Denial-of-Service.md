@@ -70,9 +70,10 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Dados de Entrada** | E-mail institucional de teste.<br>Senha incorreta.<br>Senha correta. |
 | **Passos para Execução** | 1. Abrir a página de login do ÂNCORA.<br>2. Informar o e-mail de uma conta cadastrada.<br>3. Digitar uma senha incorreta e tentar entrar.<br>4. Repetir a tentativa incorreta mais duas vezes, manualmente.<br>5. Observar as mensagens apresentadas pelo sistema.<br>6. Verificar se existe alguma limitação de tentativas.<br>7. Após o procedimento, verificar se o login legítimo continua funcionando conforme as regras de segurança configuradas.<br>8. Registrar os resultados. |
 | **Resultado Esperado** | O sistema deve rejeitar as credenciais incorretas, apresentar mensagens adequadas e permanecer estável. Caso exista algum mecanismo de limitação de tentativas, seu comportamento deverá ser verificado. O acesso legítimo deverá continuar possível conforme as regras de autenticação estabelecidas. |
-| **Resultado Obtido** | A preencher após a execução. |
+| **Resultado Obtido** | O sistema apresenta a mensagem "Muitas tentativas incorretas. Por motivos de segurança, sua conta está temporariamente bloqueada por 15 minutos." |
 | **Evidências** | Captura da mensagem apresentada após uma tentativa incorreta e registro do comportamento observado após as tentativas. |
 | **Observações** | A ausência de limitação de tentativas poderá ser registrada como oportunidade de melhoria. Este teste não avalia a resistência do servidor a grandes quantidades de solicitações. |
+<img width="1919" height="500" alt="image" src="https://github.com/user-attachments/assets/3651f2b8-7bf6-4c74-a723-c8f8d4d553a7" />
 
 ---
 
@@ -98,9 +99,10 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Dados de Entrada** | Conta fictícia de professor.<br>Conta fictícia de aluno.<br>Mensagens de exemplo, como "Bom dia, professor!" e "A atividade já está disponível". |
 | **Passos para Execução** | 1. Realizar login com uma conta de professor.<br>2. Em outro navegador ou dispositivo, realizar login com uma conta de aluno.<br>3. Abrir uma conversa entre os usuários.<br>4. Enviar uma mensagem utilizando a conta do professor.<br>5. Verificar se a mensagem aparece para o aluno.<br>6. Responder utilizando a conta do aluno.<br>7. Trocar mais algumas mensagens normalmente.<br>8. Verificar se a conversa continua funcionando e se o histórico permanece disponível.<br>9. Registrar os resultados. |
 | **Resultado Esperado** | O sistema deve permitir o envio e a visualização das mensagens sem apresentar travamentos ou falhas inesperadas. As mensagens devem aparecer corretamente para os participantes, e a funcionalidade deve permanecer disponível durante a conversa. |
-| **Resultado Obtido** | A preencher após a execução. |
+| **Resultado Obtido** | O sistema apresenta um chat de mensagens sem travamentos ou falhas. |
 | **Evidências** | Capturas da conversa nas duas contas, mostrando as mensagens enviadas e recebidas. |
 | **Observações** | Caso alguma mensagem apresente atraso ou não seja exibida corretamente, o comportamento deverá ser registrado para investigação. O teste não envolve o envio excessivo de mensagens. |
+<img width="1919" height="500" alt="8_Professor_Mensagens" src="https://github.com/user-attachments/assets/ce8a868e-a043-4937-854a-f353a2ffd580" />
 
 ---
 
@@ -126,9 +128,10 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Dados de Entrada** | Conta fictícia de aluno.<br>Turma cadastrada.<br>Três ou mais atividades fictícias disponíveis para consulta. |
 | **Passos para Execução** | 1. Realizar login com uma conta de aluno.<br>2. Acessar a página de atividades acadêmicas.<br>3. Verificar se a listagem aparece corretamente.<br>4. Abrir uma atividade para visualizar suas informações.<br>5. Retornar à listagem principal.<br>6. Acessar outras atividades cadastradas.<br>7. Observar se as páginas carregam sem erros ou travamentos.<br>8. Registrar eventuais atrasos e o comportamento apresentado. |
 | **Resultado Esperado** | O sistema deve apresentar corretamente as atividades cadastradas, permitindo sua consulta sem travamentos ou erros inesperados. Os tempos de carregamento devem ser compatíveis com os critérios de desempenho definidos para o ambiente de teste. |
-| **Resultado Obtido** | A preencher após a execução. |
+| **Resultado Obtido** | Organização correta das atividades. |
 | **Evidências** | Capturas da listagem de atividades e da visualização de uma atividade específica, acompanhadas do registro de possíveis atrasos. |
 | **Observações** | Caso o carregamento apresente lentidão, deverá ser verificado se o problema está relacionado à conexão, ao servidor ou às consultas realizadas pelo sistema. |
+<img width="1919" height="500" alt="2_Professor_Tarefas" src="https://github.com/user-attachments/assets/f7dd7261-75db-4d1a-bf7c-0f3d6ecb64a1" />
 
 ---
 
@@ -157,35 +160,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Resultado Obtido** | A preencher após a execução. |
 | **Evidências** | Capturas das duas sessões conectadas, mostrando o acesso às funcionalidades correspondentes a cada perfil. |
 | **Observações** | Esse teste avalia apenas o acesso simultâneo básico. Para analisar a capacidade de atender grandes quantidades de usuários, seriam necessários testes de carga específicos em ambiente apropriado. |
-
----
-
-# CT-017 — Verificar Limites de Texto nos Formulários
-
-## Informações Gerais do Teste
-
-| Campo | Valor |
-|---|---|
-| **Código do Teste** | CT-017 |
-| **Nome do Teste** | Verificar Limites de Texto nos Formulários |
-| **Módulo/Tela** | Cadastro de Atividades / Mensagens |
-| **Tipo de Teste** | Segurança / Funcional / Disponibilidade |
-| **Prioridade** | Média |
-
-## Descrição do Cenário
-
-| Campo | Valor |
-|---|---|
-| **Objetivo do Teste** | Verificar se os formulários do ÂNCORA respeitam os limites definidos para os campos de texto, impedindo o envio ou armazenamento de informações acima do tamanho permitido e evitando processamento desnecessário. |
-| **Explicação da Tela** | O sistema possui campos que permitem aos usuários escrever mensagens e cadastrar descrições de atividades. Essas informações precisam ser validadas antes de serem armazenadas no banco de dados. Caso os campos não possuam limites adequados, entradas excessivamente grandes podem provocar erros de armazenamento ou consumo desnecessário de recursos. O teste busca verificar o comportamento dos formulários diante de textos válidos e de entradas que ultrapassem ligeiramente os limites estabelecidos. |
-| **Pré-condições** | Deve existir uma conta autorizada a cadastrar atividades ou enviar mensagens. Os limites dos campos que serão avaliados devem ser conhecidos antes da execução. |
-| **Dados de Entrada** | Conta fictícia de professor.<br>Descrição de atividade dentro do limite permitido.<br>Descrição ligeiramente superior ao limite definido. |
-| **Passos para Execução** | 1. Realizar login com uma conta de professor.<br>2. Acessar a página de cadastro de atividades.<br>3. Preencher o formulário utilizando informações válidas.<br>4. Inserir uma descrição dentro do limite permitido.<br>5. Salvar a atividade e verificar o resultado.<br>6. Abrir novamente o formulário de cadastro.<br>7. Inserir uma descrição ligeiramente superior ao limite permitido.<br>8. Tentar salvar a atividade.<br>9. Observar se o sistema apresenta uma mensagem de validação.<br>10. Verificar se a entrada inválida foi rejeitada corretamente.<br>11. Registrar o comportamento observado. |
-| **Resultado Esperado** | O sistema deve permitir o cadastro de atividades com informações válidas e impedir o armazenamento de dados que ultrapassem os limites estabelecidos. As mensagens de validação devem ser adequadas, e a aplicação não deve apresentar travamentos ou erros inesperados. |
-| **Resultado Obtido** | A preencher após a execução. |
-| **Status** | **Não executado.** |
-| **Evidências** | Capturas do formulário preenchido corretamente e da mensagem apresentada ao tentar inserir informações acima do limite permitido. |
-| **Observações** | Caso não exista um limite definido para o campo, a situação deverá ser documentada para avaliação. O teste não deve utilizar textos extremamente grandes ou tentar esgotar os recursos do servidor. |
 
 ---
 
