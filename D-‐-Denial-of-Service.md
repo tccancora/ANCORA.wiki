@@ -160,6 +160,9 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Resultado Obtido** | A preencher após a execução. |
 | **Evidências** | Capturas das duas sessões conectadas, mostrando o acesso às funcionalidades correspondentes a cada perfil. |
 | **Observações** | Esse teste avalia apenas o acesso simultâneo básico. Para analisar a capacidade de atender grandes quantidades de usuários, seriam necessários testes de carga específicos em ambiente apropriado. |
+<img width="1919" height="500" alt="1_Administrador_Inicio" src="https://github.com/user-attachments/assets/2e9d3562-c0c9-447a-933b-72010d82fb8f" />
+
+<img width="1919" height="500" alt="1_Aluno_Inicio" src="https://github.com/user-attachments/assets/952cf6a8-2731-47da-9bf1-9bdf025b47e8" />
 
 ---
 
@@ -174,7 +177,7 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 
 ---
 
-# 7. Considerações Finais
+# 5. Considerações Finais
 
 Os testes relacionados à categoria **Denial of Service** da metodologia STRIDE foram elaborados para avaliar aspectos básicos da estabilidade e da disponibilidade do ÂNCORA.
 
@@ -188,8 +191,3 @@ Por se tratarem de testes controlados e de baixa complexidade, os procedimentos 
 
 Dessa forma, a aplicação da metodologia STRIDE contribui para o desenvolvimento de um sistema acadêmico mais estável, seguro e confiável.
 
----
-
-**Projeto ÂNCORA — Sistema de Gestão Acadêmica**
-
-**Documentação de Segurança | Modelagem de Ameaças STRIDE — Denial of Service**
