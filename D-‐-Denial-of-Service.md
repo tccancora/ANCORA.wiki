@@ -19,8 +19,6 @@ Por esse motivo, foram elaborados cinco testes para analisar aspectos básicos d
 
 Os procedimentos foram planejados para serem executados manualmente, sem a necessidade de conhecimentos avançados ou ferramentas específicas de testes de segurança.
 
-É importante destacar que os testes apresentados avaliam o comportamento do sistema em situações normais e controladas. Eles não simulam ataques reais de negação de serviço e, portanto, não comprovam resistência a DoS ou DDoS.
-
 ---
 
 ## 2. Objetivo Geral dos Testes
@@ -72,7 +70,6 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Resultado Esperado** | O sistema deve rejeitar as credenciais incorretas, apresentar mensagens adequadas e permanecer estável. Caso exista algum mecanismo de limitação de tentativas, seu comportamento deverá ser verificado. O acesso legítimo deverá continuar possível conforme as regras de autenticação estabelecidas. |
 | **Resultado Obtido** | O sistema apresenta a mensagem "Muitas tentativas incorretas. Por motivos de segurança, sua conta está temporariamente bloqueada por 15 minutos." |
 | **Evidências** | Captura da mensagem apresentada após uma tentativa incorreta e registro do comportamento observado após as tentativas. |
-| **Observações** | A ausência de limitação de tentativas poderá ser registrada como oportunidade de melhoria. Este teste não avalia a resistência do servidor a grandes quantidades de solicitações. |
 <img width="1919" height="500" alt="image" src="https://github.com/user-attachments/assets/3651f2b8-7bf6-4c74-a723-c8f8d4d553a7" />
 
 ---
