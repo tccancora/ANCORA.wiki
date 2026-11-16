@@ -177,10 +177,10 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 
 | Código | Funcionalidade | Prioridade | Status |
 |---|---|---|---|
-| **CT-013** | Login com Tentativas Incorretas | Alta | **Não executado** |
-| **CT-014** | Estabilidade do Sistema de Mensagens | Alta | **Não executado** |
-| **CT-015** | Carregamento das Atividades Acadêmicas | Alta | **Não executado** |
-| **CT-016** | Acesso com Dois Usuários Conectados | Alta | **Não executado** |
+| **CT-013** | Login com Tentativas Incorretas | Alta | **Aprovado** |
+| **CT-014** | Estabilidade do Sistema de Mensagens | Alta | **Aprovado** |
+| **CT-015** | Carregamento das Atividades Acadêmicas | Alta | **Aprovado** |
+| **CT-016** | Acesso com Dois Usuários Conectados | Alta | **Aprovado** |
 
 ---
 
