@@ -100,6 +100,8 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Evidências** | Capturas da conversa nas duas contas, mostrando as mensagens enviadas e recebidas. |
 | **Observações** | Caso alguma mensagem apresente atraso ou não seja exibida corretamente, o comportamento deverá ser registrado para investigação. O teste não envolve o envio excessivo de mensagens. |
 <img width="1919" height="500" alt="8_Professor_Mensagens" src="https://github.com/user-attachments/assets/ce8a868e-a043-4937-854a-f353a2ffd580" />
+---
+<img width="1919" height="500" alt="7_Aluno_Mensagens" src="https://github.com/user-attachments/assets/365861a5-df6d-4a1b-9384-254a9fa7b8e5" />
 
 ---
 
@@ -129,6 +131,8 @@ Verificar se as principais funcionalidades do ÂNCORA permanecem disponíveis e 
 | **Evidências** | Capturas da listagem de atividades e da visualização de uma atividade específica, acompanhadas do registro de possíveis atrasos. |
 | **Observações** | Caso o carregamento apresente lentidão, deverá ser verificado se o problema está relacionado à conexão, ao servidor ou às consultas realizadas pelo sistema. |
 <img width="1919" height="500" alt="2_Professor_Tarefas" src="https://github.com/user-attachments/assets/f7dd7261-75db-4d1a-bf7c-0f3d6ecb64a1" />
+---
+<img width="1918" height="500" alt="2_Aluno_Tarefas" src="https://github.com/user-attachments/assets/ed7cb32e-b076-4abb-a275-f109b3c6ec32" />
 
 ---
 
